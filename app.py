@@ -18,6 +18,7 @@ from phonenumbers import carrier, geocoder
 from flask import (Flask, abort, flash, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash
+from guide_content import GUIDES
 
 try:
     from dotenv import load_dotenv
@@ -119,6 +120,14 @@ def security_headers(resp):
     return resp
 
 
+@app.context_processor
+def navigation_data():
+    groups = {}
+    for guide in GUIDES:
+        groups.setdefault(guide["category"], []).append(guide)
+    return {"guide_groups": groups}
+
+
 # -------------------------------------------------------- فحص كلمة المرور (حقيقي)
 def check_password_pwned(password: str) -> int:
     """
@@ -167,7 +176,29 @@ def check_email_leaks(email: str):
 # ----------------------------------------------------------------- المسارات
 @app.route("/")
 def home():
-    return render_template("index.html", live=bool(HIBP_API_KEY), vt=bool(VT_API_KEY))
+    return render_template("index.html", live=bool(HIBP_API_KEY), vt=bool(VT_API_KEY), guides=GUIDES)
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+@app.route("/guide/<slug>")
+def guide(slug):
+    index = next((i for i, item in enumerate(GUIDES) if item["slug"] == slug), None)
+    if index is None:
+        abort(404)
+    item = GUIDES[index]
+    related = [g for g in GUIDES if g["category"] == item["category"] and g["slug"] != slug][:3]
+    if len(related) < 3:
+        related.extend(g for g in GUIDES if g["slug"] != slug and g not in related and g["category"] != item["category"])
+        related = related[:3]
+    previous_page = GUIDES[index - 1] if index > 0 else None
+    next_page = GUIDES[index + 1] if index < len(GUIDES) - 1 else None
+    return render_template("guide.html", guide=item, related=related,
+                           previous_page=previous_page, next_page=next_page,
+                           page_number=index + 1, page_total=len(GUIDES))
 
 
 @app.route("/check-password", methods=["POST"])

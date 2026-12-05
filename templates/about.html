@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}عن المشروع وبيانات المتدرب | دَرْع{% endblock %}
+{% block content %}
+<section class="page-intro mb-4"><span class="section-kicker">المشروع النهائي</span><h1>عن دَرْع</h1><p>منصة توعوية تجمع أدوات فحص مبسطة ومحتوى عربيًا عن حماية الحسابات والخصوصية الرقمية.</p></section>
+<div class="row g-4">
+  <div class="col-lg-7"><section class="article-panel h-100"><span class="about-symbol" aria-hidden="true"><img src="{{ url_for('static', filename='img/brand-lock.svg') }}" alt=""></span><h2 class="mt-3">فكرة المشروع</h2><p>يساعد المشروع المستخدم على فهم مؤشرات المخاطر الرقمية عبر فحص كلمة المرور والبريد الإلكتروني والرابط ورقم الهاتف والملف. تعرض كل أداة نتيجة واضحة وإرشادات تساعد على اتخاذ خطوة مناسبة.</p><h2 class="h4 mt-4">أهداف المشروع</h2><ul class="goal-list"><li>رفع الوعي بأساليب التصيّد وتسريب البيانات.</li><li>تقديم واجهة عربية متجاوبة تستخدم Bootstrap 5 بتخطيط RTL.</li><li>توضيح حدود كل فحص وممارسات الخصوصية المرتبطة به.</li><li>تطبيق Flask وSQLite وJavaScript ضمن مشروع ويب متكامل.</li></ul></section></div>
+  <div class="col-lg-5"><section class="article-panel trainee-panel h-100"><span class="section-kicker">بيانات المتدرب</span><h2 class="h4 mt-2">إعداد المشروع</h2><div class="trainee-row"><span>الاسم الكامل</span><strong>عبدالحكيم عبدالله مهدي عاتي</strong></div><div class="trainee-row"><span>الرقم الأكاديمي</span><strong dir="ltr">445231502</strong></div><div class="trainee-row"><span>رقم الشعبة</span><strong>غير مذكور</strong></div><div class="tech-stack mt-4"><span>Python + Flask</span><span>SQLite</span><span>Bootstrap 5 RTL</span><span>JavaScript</span><span>Git &amp; GitHub</span></div></section></div>
+</div>
+<section class="article-panel mt-4"><h2 class="h4">ملاحظات على النتائج</h2><p class="mb-0">قد تعمل بعض الفحوصات بوضع تجريبي عند عدم إعداد مفاتيح الخدمات الخارجية. نتيجة الفحص مؤشر مساعد ولا تضمن سلامة الحساب أو الملف بشكل كامل.</p></section>
+<div class="text-center mt-4"><a class="btn btn-dg" href="{{ url_for('home') }}#tools">انتقل إلى أدوات الفحص</a></div>
+{% endblock %}

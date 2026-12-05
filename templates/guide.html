@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ guide.title }} | دَرْع{% endblock %}
+{% block content %}
+<nav aria-label="مسار الصفحة" class="breadcrumb-wrap mb-4"><a href="{{ url_for('home') }}">الرئيسية</a><span aria-hidden="true">/</span><a href="{{ url_for('home') }}#library">مكتبة الأمان</a><span aria-hidden="true">/</span><span aria-current="page">{{ guide.title }}</span></nav>
+<article class="guide-article">
+  <header class="guide-hero mb-4"><div class="guide-hero-icon" aria-hidden="true">{{ guide.icon }}</div><div><span class="section-kicker">{{ guide.category }} · دليل {{ page_number }} من {{ page_total }}</span><h1>{{ guide.title }}</h1><p>{{ guide.lead }}</p></div></header>
+  <div class="row g-4">
+    <div class="col-lg-8"><section class="article-panel"><h2>خطوات عملية</h2><p class="article-intro">استخدم هذه النقاط كقائمة مراجعة عند تأمين حساباتك أو أجهزتك:</p><ol class="step-list">{% for step in guide.steps %}<li><span>{{ step }}</span></li>{% endfor %}</ol></section>
+      <section class="takeaway-panel mt-4"><span aria-hidden="true">✦</span><div><strong>تذكّر</strong><p class="mb-0">{{ guide.takeaway }}</p></div></section>
+      <div class="d-flex flex-wrap justify-content-between gap-2 mt-4"><a class="btn btn-outline-dg" href="{{ url_for('home') }}#tools">جرّب أدوات الفحص</a><a class="btn btn-dg" href="{{ url_for('home') }}#library">كل الأدلة <span aria-hidden="true">←</span></a></div>
+      <div class="d-flex justify-content-between gap-3 mt-4 page-navigation">{% if previous_page %}<a href="{{ url_for('guide', slug=previous_page.slug) }}"><small>السابق</small><strong>{{ previous_page.title }}</strong></a>{% else %}<span></span>{% endif %}{% if next_page %}<a class="text-start" href="{{ url_for('guide', slug=next_page.slug) }}"><small>التالي</small><strong>{{ next_page.title }}</strong></a>{% endif %}</div>
+    </div>
+    <aside class="col-lg-4"><div class="side-panel"><span class="section-kicker">مواضيع ذات صلة</span><div class="related-list">{% for item in related %}<a href="{{ url_for('guide', slug=item.slug) }}"><span>{{ item.icon }}</span><strong>{{ item.title }}</strong><span aria-hidden="true">↗</span></a>{% endfor %}</div></div><div class="side-note mt-3"><strong>تنبيه</strong><p class="mb-0">هذه المعلومات للتوعية العامة. اتبع تعليمات الجهة الرسمية عند التعامل مع حادث حقيقي.</p></div></aside>
+  </div>
+</article>
+{% endblock %}

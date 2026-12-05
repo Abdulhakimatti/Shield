@@ -3,88 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}DevGuardians{% endblock %}</title>
+  <meta name="theme-color" content="#101a2b">
+  <title>{% block title %}دَرْع | الأمان الرقمي{% endblock %}</title>
+  <meta name="description" content="منصة توعوية لفحص مؤشرات تسريب البيانات وتعلم أساسيات الأمان الرقمي.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
-  <style>
-    :root {
-      --dg-base: #1a1230;
-      --dg-surface: #251a42;
-      --dg-line: #3d2d63;
-      --dg-text: #efeaf9;
-      --dg-muted: #ab9fc9;
-      --dg-safe: #4cc3b5;
-      --dg-accent: #a78bfa;
-      --dg-warn: #f0b94d;
-      --dg-danger: #e5584f;
-    }
-    body {
-      background: var(--dg-base);
-      color: var(--dg-text);
-      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
-      min-height: 100vh;
-    }
-    .navbar { background: var(--dg-surface); border-bottom: 1px solid var(--dg-line); }
-    .navbar-brand { font-weight: 700; color: var(--dg-text); }
-    .panel {
-      background: var(--dg-surface);
-      border: 1px solid var(--dg-line);
-      border-radius: 10px;
-      padding: 1.5rem;
-      height: 100%;
-    }
-    .text-muted-dg { color: var(--dg-muted); }
-    .form-control {
-      background: var(--dg-base);
-      border-color: var(--dg-line);
-      color: var(--dg-text);
-    }
-    .form-control:focus {
-      background: var(--dg-base);
-      color: var(--dg-text);
-      border-color: var(--dg-accent);
-      box-shadow: 0 0 0 .2rem rgba(167, 139, 250, .3);
-    }
-    .btn-dg { background: var(--dg-accent); color: #170a35; font-weight: 700; border: 0; }
-    .btn-dg:hover, .btn-dg:focus-visible { background: #c0abff; color: #170a35; }
-    .verdict { border-radius: 10px; padding: 1.5rem; border: 1px solid; }
-    .verdict.safe { border-color: var(--dg-safe); background: rgba(76,195,181,.08); }
-    .verdict.leak { border-color: var(--dg-danger); background: rgba(229,88,79,.09); }
-    .verdict.demo { border-color: var(--dg-warn); background: rgba(240,185,77,.08); }
-    .table { --bs-table-bg: transparent; --bs-table-color: var(--dg-text); --bs-table-border-color: var(--dg-line); }
-    footer { color: var(--dg-muted); font-size: .85rem; }
-    a { color: var(--dg-accent); }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/brand-lock.svg') }}">
+  <link href="{{ url_for('static', filename='css/site.css') }}" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar mb-4">
-    <div class="container d-flex justify-content-between">
-      <a class="navbar-brand" href="{{ url_for('home') }}">🛡️ DevGuardians</a>
-      {% if session.get('is_admin') %}
-        <div class="d-flex gap-2 align-items-center">
-          <a href="{{ url_for('view_records') }}">السجلات</a>
-          <form method="post" action="{{ url_for('logout') }}" class="m-0">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button class="btn btn-sm btn-outline-secondary">تسجيل الخروج</button>
-          </form>
-        </div>
-      {% endif %}
+  <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('home') }}"><span class="brand-mark"><img src="{{ url_for('static', filename='img/brand-lock.svg') }}" alt="" aria-hidden="true"></span> دَرْع</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="فتح القائمة">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">الرئيسية</a></li>
+          <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">مكتبة الأمان</button>
+            <ul class="dropdown-menu dropdown-menu-end nav-library">
+              {% for category, items in guide_groups.items() %}
+                <li><h6 class="dropdown-header">{{ category }}</h6></li>
+                {% for item in items %}<li><a class="dropdown-item" href="{{ url_for('guide', slug=item.slug) }}">{{ item.title }}</a></li>{% endfor %}
+                {% if not loop.last %}<li><hr class="dropdown-divider"></li>{% endif %}
+              {% endfor %}
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">عن المشروع</a></li>
+          {% if session.get('is_admin') %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('view_records') }}">السجلات</a></li>
+            <li class="nav-item">
+              <form method="post" action="{{ url_for('logout') }}" class="m-0">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="nav-link">تسجيل الخروج</button>
+              </form>
+            </li>
+          {% endif %}
+        </ul>
+        <a class="btn btn-nav-cta" href="{{ url_for('home') }}#tools">ابدأ الفحص <span aria-hidden="true">←</span></a>
+      </div>
     </div>
   </nav>
 
-  <main class="container" style="max-width: 960px;">
+  <main id="main-content" class="container site-main">
     {% with messages = get_flashed_messages(with_categories=true) %}
-      {% for category, message in messages %}
-        <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
-      {% endfor %}
+      {% for category, message in messages %}<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="إغلاق"></button></div>{% endfor %}
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="container text-center py-5" style="max-width: 960px;">
-    مشروع تخرج - فريق حراس التطوير (DevGuardians) - الكلية التقنية
+  <footer class="site-footer mt-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+        <div class="col-md-7"><strong><img class="footer-brand-icon" src="{{ url_for('static', filename='img/brand-lock.svg') }}" alt="" aria-hidden="true"> دَرْع</strong><p class="mb-0 small">معرفة رقمية تساعدك على حماية بياناتك وحساباتك.</p></div>
+        <div class="col-md-5 text-md-start"><a href="{{ url_for('about') }}">عن المشروع</a><span class="footer-dot">•</span><a href="{{ url_for('home') }}#tools">أدوات الفحص</a><span class="footer-dot">•</span><a href="{{ url_for('login') }}">دخول المشرف</a></div>
+      </div>
+      <div class="footer-bottom small mt-3 pt-3">المعلومات إرشادية؛ نتيجة الفحص مؤشر يساعدك ولا تضمن السلامة الكاملة.</div>
+    </div>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
 </body>
 </html>

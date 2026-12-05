@@ -1,94 +1,46 @@
 {% extends "base.html" %}
-{% block title %}هل بياناتك مسرّبة؟ - DevGuardians{% endblock %}
+{% block title %}دَرْع | الأمان الرقمي يبدأ بالمعرفة{% endblock %}
 {% block content %}
-<h1 class="h2 fw-bold mb-2">هل بياناتك مسرّبة؟</h1>
-<p class="text-muted-dg mb-4">افحص كلمة المرور أو الإيميل أو الرابط أو رقم الهاتف أو الملف، واعرف ماذا تفعل.</p>
-<section class="panel mb-4" aria-labelledby="about-project">
-  <h2 id="about-project" class="h5 fw-bold">نبذة عن مشروع التخرج</h2>
-  <p class="text-muted-dg mb-0">DevGuardians موقع يساعدك على التعرّف إلى المخاطر الرقمية وحماية حساباتك. افحص كلمات المرور والبريد الإلكتروني والروابط وأرقام الهواتف والملفات، واحصل على نتائج وإرشادات مبسطة. يراعي المشروع خصوصيتك، ولا يحفظ بيانات الفحص إلا بموافقتك.</p>
+<section class="hero-wrap mb-5">
+  <div class="hero-grid"></div>
+  <div class="row align-items-center g-4 position-relative">
+    <div class="col-lg-7">
+      <span class="eyebrow"><span class="pulse-dot"></span> مساحة عربية للتوعية بالأمن الرقمي</span>
+      <h1 class="hero-title mt-3">حماية حساباتك تبدأ<br><span>بخطوة واعية.</span></h1>
+      <p class="hero-copy mt-3">افحص مؤشرات الخطر، وتعلّم عادات بسيطة تساعدك على حماية بياناتك في العالم الرقمي.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4"><a class="btn btn-dg btn-lg" href="#tools">ابدأ الفحص <span aria-hidden="true">←</span></a><a class="btn btn-outline-light btn-lg" href="#library">تصفّح دليل الأمان</a></div>
+      <div class="hero-trust mt-4"><span>✓ خصوصية أولاً</span><span>✓ خطوات عملية</span><span>✓ واجهة عربية</span></div>
+    </div>
+    <div class="col-lg-5 d-none d-lg-block text-center"><img src="{{ url_for('static', filename='img/digital-lock.svg') }}" class="img-fluid rounded-4 hero-image" alt="قفل رقمي يرمز إلى حماية الحسابات والبيانات"></div>
+  </div>
 </section>
 
-<div class="row g-4">
-  <div class="col-md-6">
-    <section class="panel">
-      <h2 class="h5 fw-bold">افحص كلمة المرور</h2>
-      <p class="text-muted-dg small">كلمتك لا تُحفظ ولا تخرج من الموقع. نرسل فقط جزءًا صغيرًا من بصمتها المشفّرة.</p>
-      <form method="post" action="{{ url_for('check_password') }}" autocomplete="off">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="password" class="form-label">كلمة المرور</label>
-        <input id="password" name="password" type="password" class="form-control mb-3"
-               maxlength="256" required autocomplete="off">
-        <button class="btn btn-dg w-100">افحص</button>
-      </form>
-    </section>
+<section id="tools" class="section-block mb-5">
+  <div class="section-heading"><div><span class="section-kicker">أدوات تفاعلية</span><h2>افحص مؤشرات المخاطر</h2><p>اختر نوع الفحص، وأدخل البيانات المطلوبة لمعرفة الخطوات التالية.</p></div><span class="section-index">01 / 03</span></div>
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-4"><section class="tool-card h-100"><div class="tool-icon icon-purple">🔐</div><h3>كلمة المرور</h3><p>تحقق عبر بصمة آمنة من ظهور كلمة المرور في بيانات مسرّبة.</p><form method="post" action="{{ url_for('check_password') }}" autocomplete="off"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="password" class="form-label">كلمة المرور</label><div class="input-group"><input id="password" name="password" type="password" class="form-control" maxlength="256" required autocomplete="off"><button class="btn btn-outline-secondary reveal-password" type="button" aria-label="إظهار كلمة المرور">◉</button></div><button class="btn btn-dg w-100 mt-3">افحص الآن</button></form><small class="privacy-note">لا تُحفظ كلمة المرور ولا تُرسل كما هي.</small></section></div>
+    <div class="col-md-6 col-xl-4"><section class="tool-card h-100"><div class="tool-icon icon-cyan">✉️</div><h3>البريد الإلكتروني</h3>{% if live %}<p>نبحث عن البريد في قاعدة التسريبات المعروفة.</p>{% else %}<p class="demo-note">وضع تجريبي: النتائج للعرض فقط وليست بيانات حقيقية.</p>{% endif %}<form method="post" action="{{ url_for('check_email') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="email" class="form-label">البريد الإلكتروني</label><input id="email" name="email" type="email" class="form-control" maxlength="254" required dir="ltr" placeholder="name@example.com"><div class="form-check mt-3"><input class="form-check-input" type="checkbox" name="save_history" id="save_history"><label class="form-check-label small" for="save_history">أوافق على حفظ نتيجة مقنّعة في السجل</label></div><button class="btn btn-dg w-100 mt-3">افحص الآن</button></form></section></div>
+    <div class="col-md-6 col-xl-4"><section class="tool-card h-100"><div class="tool-icon icon-orange">🔗</div><h3>الرابط</h3><p>تحليل محلي لعلامات قد تشير إلى رابط مضلل دون فتحه.</p><form method="post" action="{{ url_for('check_link') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="url" class="form-label">الرابط المراد فحصه</label><input id="url" name="url" type="text" class="form-control" maxlength="2048" required dir="ltr" placeholder="https://example.com"><button class="btn btn-dg w-100 mt-3">افحص الآن</button></form><small class="privacy-note">لا نزور الرابط ولا نرسل طلبًا إليه.</small></section></div>
+    <div class="col-md-6 col-xl-6"><section class="tool-card h-100"><div class="tool-icon icon-green">📱</div><h3>رقم الهاتف</h3><p>تحقق من تنسيق الرقم والدولة المسجل فيها.</p><form method="post" action="{{ url_for('check_phone') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="phone" class="form-label">رقم الهاتف مع مفتاح الدولة</label><input id="phone" name="phone" type="tel" class="form-control" maxlength="25" required dir="ltr" placeholder="+966501234567"><button class="btn btn-dg w-100 mt-3">افحص الآن</button></form><small class="privacy-note">الموقع المسجل لا يحدد مكان الشخص الحالي.</small></section></div>
+    <div class="col-md-6 col-xl-6"><section class="tool-card h-100"><div class="tool-icon icon-red">📄</div><h3>الملف</h3>{% if vt %}<p>حساب بصمة SHA-256 والبحث عنها في VirusTotal.</p>{% else %}<p class="demo-note">وضع تجريبي: نحسب البصمة فقط؛ خدمة VirusTotal غير مفعّلة.</p>{% endif %}<form method="post" action="{{ url_for('check_file') }}" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="file" class="form-label">اختر ملفًا (حتى 25 ميغابايت)</label><input id="file" name="file" type="file" class="form-control" required><button class="btn btn-dg w-100 mt-3">افحص الملف</button></form><small class="privacy-note">نحسب البصمة دون حفظ الملف نفسه.</small></section></div>
   </div>
+</section>
 
-  <div class="col-md-6">
-    <section class="panel">
-      <h2 class="h5 fw-bold">افحص الإيميل</h2>
-      {% if live %}
-        <p class="text-muted-dg small">نبحث عن إيميلك في قائمة التسريبات المعروفة.</p>
-      {% else %}
-        <p class="small" style="color: var(--dg-warn);">نسخة تجريبية: النتائج هنا للتجربة فقط وليست حقيقية.</p>
-      {% endif %}
-      <form method="post" action="{{ url_for('check_email') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="email" class="form-label">الإيميل</label>
-        <input id="email" name="email" type="email" class="form-control mb-3"
-               maxlength="254" required dir="ltr" placeholder="name@example.com">
-        <div class="form-check mb-3">
-          <input class="form-check-input" type="checkbox" name="save_history" id="save_history">
-          <label class="form-check-label small" for="save_history">
-            احفظ هذا الفحص في السجل (يُحفظ الإيميل مخفيًا جزئيًا مثل ab***@gmail.com)
-          </label>
-        </div>
-        <button class="btn btn-dg w-100">افحص</button>
-      </form>
-    </section>
-  </div>
-  <div class="col-md-6">
-    <section class="panel">
-      <h2 class="h5 fw-bold">افحص رابطًا</h2>
-      <p class="text-muted-dg small">نحلّل شكل الرابط ونبحث عن علامات الاحتيال. لا نفتح الرابط أبدًا.</p>
-      <form method="post" action="{{ url_for('check_link') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="url" class="form-label">الرابط</label>
-        <input id="url" name="url" type="text" class="form-control mb-3"
-               maxlength="2048" required dir="ltr" placeholder="https://example.com">
-        <button class="btn btn-dg w-100">افحص</button>
-      </form>
-    </section>
-  </div>
+<section class="stats-band mb-5"><div class="row g-3 text-center"><div class="col-4"><strong>5</strong><span>أنواع للفحص</span></div><div class="col-4"><strong>19</strong><span>دليلًا عمليًا</span></div><div class="col-4"><strong>0</strong><span>كلمات مرور محفوظة</span></div></div></section>
 
-  <div class="col-md-6">
-    <section class="panel">
-      <h2 class="h5 fw-bold">افحص رقم هاتف</h2>
-      <p class="text-muted-dg small">نعرف هل الرقم صحيح، ومن أي دولة هو. اكتبه مع رمز الدولة.</p>
-      <form method="post" action="{{ url_for('check_phone') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="phone" class="form-label">رقم الهاتف</label>
-        <input id="phone" name="phone" type="tel" class="form-control mb-3"
-               maxlength="25" required dir="ltr" placeholder="+966501234567">
-        <button class="btn btn-dg w-100">افحص</button>
-      </form>
-    </section>
-  </div>
+<section id="library" class="section-block mb-5">
+  <div class="section-heading"><div><span class="section-kicker">مكتبة المعرفة</span><h2>دليل الأمان الرقمي</h2><p>19 صفحة بموضوعات مستقلة تساعدك على اتخاذ خطوات واضحة.</p></div><span class="section-index">02 / 03</span></div>
+  <div class="library-search mb-4"><label class="visually-hidden" for="guideSearch">ابحث في الأدلة</label><span aria-hidden="true">⌕</span><input id="guideSearch" class="form-control" type="search" placeholder="ابحث عن موضوع، مثل التصيّد أو كلمات المرور" autocomplete="off"><span id="guideCount" class="search-count">19 موضوعًا</span></div>
+  {% for category, items in guide_groups.items() %}
+    <div class="guide-category mb-4"><div class="category-title"><span>{{ category }}</span><span class="category-line"></span><small>{{ items|length }} موضوع</small></div>
+      <div class="row g-3">
+        {% for item in items %}<div class="col-sm-6 col-xl-4 guide-item" data-search="{{ (item.title ~ ' ' ~ item.lead ~ ' ' ~ item.category)|lower }}"><a class="guide-card" href="{{ url_for('guide', slug=item.slug) }}"><span class="guide-icon">{{ item.icon }}</span><span class="guide-card-body"><strong>{{ item.title }}</strong><small>{{ item.lead }}</small></span><span class="guide-arrow" aria-hidden="true">↗</span></a></div>{% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+  <p id="noGuides" class="empty-search d-none">لم نعثر على موضوع مطابق. جرّب كلمة أخرى.</p>
+</section>
 
-  <div class="col-12">
-    <section class="panel">
-      <h2 class="h5 fw-bold">افحص ملفًا</h2>
-      {% if vt %}
-        <p class="text-muted-dg small">نحسب بصمة الملف ونبحث عنها في VirusTotal. الملف نفسه لا يُحفظ ولا يُرسل لأحد.</p>
-      {% else %}
-        <p class="small" style="color: var(--dg-warn);">نسخة تجريبية: نحسب بصمة الملف فقط، ولا نبحث عن فيروسات لأن مفتاح VirusTotal غير مفعّل.</p>
-      {% endif %}
-      <form method="post" action="{{ url_for('check_file') }}" enctype="multipart/form-data">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="file" class="form-label">الملف (حتى 25 ميغابايت)</label>
-        <input id="file" name="file" type="file" class="form-control mb-3" required>
-        <button class="btn btn-dg w-100">افحص</button>
-      </form>
-    </section>
-  </div>
-</div>
+<section class="privacy-banner mb-5"><div><span class="section-kicker">خصوصيتك أولوية</span><h2>افحص بوعي، واحتفظ ببياناتك لنفسك.</h2><p>نوضح لك ما يُفحص وما يُحفظ قبل الإرسال. وتحتاج بعض النتائج الحية إلى مفاتيح خدمات خارجية.</p></div><button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#privacyModal">اعرف كيف نحمي خصوصيتك</button></section>
+<div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content privacy-modal"><div class="modal-header"><h2 class="modal-title h5" id="privacyTitle">كيف نتعامل مع بيانات الفحص؟</h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button></div><div class="modal-body"><ul class="mb-0"><li>لا نخزن كلمة المرور أو الملف المرفوع.</li><li>لا نفتح الرابط الذي تفحصه؛ نحلل شكله محليًا.</li><li>لا يُحفظ سجل البريد إلا عند اختيارك ذلك، ويُخفى جزء منه.</li><li>تختلف نتائج بعض الأدوات حسب توفر مفاتيح الخدمات الخارجية.</li></ul></div><div class="modal-footer"><button class="btn btn-dg" data-bs-dismiss="modal">فهمت</button></div></div></div></div>
 {% endblock %}
