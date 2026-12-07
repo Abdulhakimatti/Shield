@@ -17,7 +17,7 @@ import requests
 from phonenumbers import carrier, geocoder
 from flask import (Flask, abort, flash, redirect, render_template, request,
                    session, url_for)
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 from guide_content import GUIDES
 
 try:
@@ -73,6 +73,16 @@ def init_db():
                 is_leaked INTEGER NOT NULL,
                 breach_count INTEGER NOT NULL,
                 mode TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                password_hash TEXT NOT NULL,
                 created_at TEXT NOT NULL
             )
             """
@@ -407,6 +417,64 @@ def check_file():
 
 
 # ------------------------------------------------- لوحة السجلات (محمية بكلمة مرور)
+@app.route("/account/register", methods=["GET", "POST"])
+def register_account():
+    if request.method == "POST":
+        email = (request.form.get("email") or "").strip().lower()
+        password = request.form.get("password", "")
+        confirmation = request.form.get("confirm_password", "")
+
+        if not valid_email(email):
+            flash("أدخل بريدًا إلكترونيًا صحيحًا.", "warning")
+        elif len(password) < 8 or len(password) > 256:
+            flash("اجعل كلمة المرور 8 أحرف على الأقل.", "warning")
+        elif password != confirmation:
+            flash("كلمتا المرور غير متطابقتين.", "warning")
+        else:
+            try:
+                with get_db() as conn:
+                    cursor = conn.execute(
+                        "INSERT INTO users (email, password_hash, created_at) VALUES (?, ?, ?)",
+                        (email, generate_password_hash(password),
+                         datetime.now(timezone.utc).isoformat(timespec="seconds")),
+                    )
+                session.clear()
+                session["user_id"] = cursor.lastrowid
+                session["user_email"] = email
+                flash("تم إنشاء حسابك بنجاح.", "success")
+                return redirect(url_for("home"))
+            except sqlite3.IntegrityError:
+                flash("هذا البريد مسجل مسبقًا. سجّل الدخول بدلًا من ذلك.", "warning")
+    return render_template("register.html")
+
+
+@app.route("/account/login", methods=["GET", "POST"])
+def account_login():
+    if request.method == "POST":
+        email = (request.form.get("email") or "").strip().lower()
+        password = request.form.get("password", "")
+        with get_db() as conn:
+            user = conn.execute(
+                "SELECT id, email, password_hash FROM users WHERE email = ? COLLATE NOCASE",
+                (email,),
+            ).fetchone()
+        if user and check_password_hash(user["password_hash"], password):
+            session.clear()
+            session["user_id"] = user["id"]
+            session["user_email"] = user["email"]
+            return redirect(url_for("home"))
+        flash("البريد أو كلمة المرور غير صحيحة.", "danger")
+    return render_template("account_login.html")
+
+
+@app.route("/account/logout", methods=["POST"])
+def account_logout():
+    session.pop("user_id", None)
+    session.pop("user_email", None)
+    flash("تم تسجيل الخروج.", "success")
+    return redirect(url_for("home"))
+
+
 def admin_required(view):
     @wraps(view)
     def wrapper(*args, **kwargs):
