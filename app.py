@@ -160,6 +160,18 @@ def check_password_pwned(password: str) -> int:
     return 0
 
 
+def is_weak_password(password: str) -> bool:
+    """Flag short and common predictable passwords even when they are not leaked."""
+    normalized = password.casefold()
+    predictable = (
+        "123456", "12345678", "password", "qwerty", "abcdef", "admin",
+        "letmein", "welcome", "كلمةالمرور", "كلمهالمرور",
+    )
+    if len(password) < 12 or len(set(password)) <= 2:
+        return True
+    return any(pattern in normalized for pattern in predictable)
+
+
 # ----------------------------------------------------------- فحص الإيميل
 def check_email_leaks(email: str):
     """
@@ -223,7 +235,10 @@ def check_password():
         flash("ما قدرنا نتصل بخدمة الفحص. تأكد من الإنترنت وحاول مرة ثانية.", "danger")
         return redirect(url_for("home"))
     # لا نخزّن كلمة المرور ولا نسجّل أي أثر لها
-    return render_template("result.html", kind="password", count=count)
+    return render_template(
+        "result.html", kind="password", count=count,
+        weak=is_weak_password(password),
+    )
 
 
 @app.route("/check-email", methods=["POST"])
