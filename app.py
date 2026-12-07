@@ -227,12 +227,12 @@ def guide(slug):
 def check_password():
     password = request.form.get("password", "")
     if not password or len(password) > 256:
-        flash("Enter a password (up to 256 characters).", "warning")
+        flash("اكتب كلمة المرور (حتى 256 حرفًا).", "warning")
         return redirect(url_for("home"))
     try:
         count = check_password_pwned(password)
     except requests.RequestException:
-        flash("We couldn't connect to the password-check service. Check your connection and try again.", "danger")
+        flash("ما قدرنا نتصل بخدمة الفحص. تأكد من الإنترنت وحاول مرة ثانية.", "danger")
         return redirect(url_for("home"))
     # لا نخزّن كلمة المرور ولا نسجّل أي أثر لها
     return render_template(

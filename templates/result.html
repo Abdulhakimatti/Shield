@@ -1,23 +1,23 @@
 {% extends "base.html" %}
-{% block title %}{% if kind == "password" %}Password Check Result - دَرْع{% else %}نتيجة الفحص - دَرْع{% endif %}{% endblock %}
+{% block title %}نتيجة الفحص - دَرْع{% endblock %}
 {% block content %}
-<h1 class="h3 fw-bold mb-4" {% if kind == "password" %}lang="en" dir="ltr"{% endif %}>{% if kind == "password" %}Password Check Result{% else %}نتيجة الفحص{% endif %}</h1>
+<h1 class="h3 fw-bold mb-4">نتيجة الفحص</h1>
 
 {% if kind == "password" %}
   {% if count > 0 %}
-    <div class="verdict leak mb-4" lang="en" dir="ltr">
-      <h2 class="h4 fw-bold">This password was found in data breaches</h2>
-      <p class="mb-0">It appeared <strong>{{ "{:,}".format(count) }}</strong> times. Do not use it. Change it anywhere you may have reused it.</p>
+    <div class="verdict leak mb-4">
+      <h2 class="h4 fw-bold">كلمة المرور هذه مسرّبة</h2>
+      <p class="mb-0">وُجدت <strong>{{ "{:,}".format(count) }}</strong> مرة في بيانات مسرّبة. لا تستخدمها، وغيّرها فورًا إن كنت تستخدمها.</p>
     </div>
   {% elif weak %}
-    <div class="verdict demo mb-4" lang="en" dir="ltr">
-      <h2 class="h4 fw-bold">Not found in breaches, but this password is weak</h2>
-      <p class="mb-0">Short or predictable passwords are easier to guess. Use a unique passphrase that is at least 12 characters long.</p>
+    <div class="verdict demo mb-4">
+      <h2 class="h4 fw-bold">لم تظهر في التسريبات، لكنها ضعيفة</h2>
+      <p class="mb-0">قِصر كلمة المرور يجعل تخمينها أسهل. استخدم عبارة طويلة وفريدة، ويفضّل أن تكون 12 حرفًا أو أكثر.</p>
     </div>
   {% else %}
-    <div class="verdict safe mb-4" lang="en" dir="ltr">
-      <h2 class="h4 fw-bold">Not found in breaches and meets the suggested length</h2>
-      <p class="mb-0">This is a positive sign, but it does not guarantee safety. Use a unique password for every account and never share it.</p>
+    <div class="verdict safe mb-4">
+      <h2 class="h4 fw-bold">لم تظهر في التسريبات وتجاوزت حد الطول المقترح</h2>
+      <p class="mb-0">هذا مؤشر جيد، لكنه لا يضمن أمانها. استخدم كلمة فريدة لكل حساب ولا تشاركها.</p>
     </div>
   {% endif %}
 
@@ -127,23 +127,16 @@
 {% endif %}
 
 {% if (kind == "password" and count > 0) or (kind == "email" and breaches) %}
-<section class="panel mb-4" {% if kind == "password" %}lang="en" dir="ltr"{% endif %}>
-  <h2 class="h5 fw-bold" {% if kind == "password" %}lang="en" dir="ltr"{% endif %}>{% if kind == "password" %}What should you do next?{% else %}ماذا تفعل الآن؟{% endif %}</h2>
+<section class="panel mb-4">
+  <h2 class="h5 fw-bold">ماذا تفعل الآن؟</h2>
   <ul class="mb-0">
-    {% if kind == "password" %}
-      <li>Change this password and any other account where you reused it.</li>
-      <li>Turn on two-factor authentication for your email and important accounts.</li>
-      <li>Use a password manager to create a different password for each account.</li>
-      <li>Be cautious of fake messages that use your information to trick you.</li>
-    {% else %}
-      <li>غيّر كلمة المرور، وغيّرها في أي حساب آخر تستخدم فيه الكلمة نفسها.</li>
-      <li>فعّل التحقق بخطوتين على إيميلك وحساباتك المهمة.</li>
-      <li>استخدم تطبيقًا لحفظ كلمات المرور، ليصنع لك كلمة مختلفة لكل حساب.</li>
-      <li>احذر من الرسائل المزيفة التي تستخدم بياناتك لخداعك.</li>
-    {% endif %}
+    <li>غيّر كلمة المرور، وغيّرها في أي حساب آخر تستخدم فيه الكلمة نفسها.</li>
+    <li>فعّل التحقق بخطوتين على إيميلك وحساباتك المهمة.</li>
+    <li>استخدم تطبيقًا لحفظ كلمات المرور، ليصنع لك كلمة مختلفة لكل حساب.</li>
+    <li>احذر من الرسائل المزيفة التي تستخدم بياناتك لخداعك.</li>
   </ul>
 </section>
 {% endif %}
 
-<a class="btn btn-dg" href="{{ url_for('home') }}" {% if kind == "password" %}lang="en" dir="ltr"{% endif %}>{% if kind == "password" %}Check another password{% else %}فحص جديد{% endif %}</a>
+<a class="btn btn-dg" href="{{ url_for('home') }}">فحص جديد</a>
 {% endblock %}
