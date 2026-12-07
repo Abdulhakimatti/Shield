@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">أيقونة درع دَرْع</title>
+  <defs>
+    <linearGradient id="shield" x1="20" y1="20" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF5CA8"/>
+      <stop offset=".55" stop-color="#BC6CFF"/>
+      <stop offset="1" stop-color="#00CFE8"/>
+    </linearGradient>
+    <linearGradient id="lock" x1="48" y1="59" x2="82" y2="94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF4FA"/>
+      <stop offset="1" stop-color="#FFD2E8"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 10 108 26v32c0 29-18 48-44 60C38 106 20 87 20 58V26z"
+        fill="url(#shield)" stroke="#F7F1FF" stroke-opacity=".8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M64 19 99 32v26c0 23-13 38-35 49z" fill="#00F0FF" opacity=".16"/>
+  <path d="M49 59v-9a15 15 0 0 1 30 0v9" fill="none" stroke="#F7F1FF" stroke-width="7" stroke-linecap="round"/>
+  <rect x="43" y="56" width="42" height="36" rx="9" fill="url(#lock)"/>
+  <circle cx="64" cy="71" r="4" fill="#321643"/>
+  <path d="M64 75v7" stroke="#321643" stroke-width="4" stroke-linecap="round"/>
+</svg>
