@@ -176,12 +176,31 @@ def is_weak_password(password: str) -> bool:
 def check_email_leaks(email: str):
     """
     يرجع (mode, breaches)
-    mode = "live" عند وجود مفتاح HIBP، وإلا "demo".
+    يستخدم HIBP عند توفير مفتاحه، وإلا يستخدم XposedOrNot المجاني.
     """
     if not HIBP_API_KEY:
-        if email in DEMO_LEAKED:
-            return "demo", [DEMO_BREACH]
-        return "demo", []
+        resp = requests.get(
+            "https://api.xposedornot.com/v1/breach-analytics",
+            params={"email": email},
+            headers={"User-Agent": USER_AGENT},
+            timeout=HTTP_TIMEOUT,
+        )
+        if resp.status_code == 404:
+            return "live", []
+        resp.raise_for_status()
+        payload = resp.json()
+        details = (payload.get("ExposedBreaches") or {}).get("breaches_details") or []
+        breaches = []
+        for item in details:
+            name = item.get("breach") or item.get("name") or "غير معروف"
+            data_classes = item.get("xposed_data") or ""
+            breaches.append({
+                "Name": name,
+                "Title": name,
+                "BreachDate": item.get("xposed_date") or "",
+                "DataClasses": [part.strip() for part in data_classes.split(";") if part.strip()],
+            })
+        return "live", breaches
 
     resp = requests.get(
         f"https://haveibeenpwned.com/api/v3/breachedaccount/{quote(email, safe='')}",
@@ -201,7 +220,7 @@ def home():
     with get_db() as conn:
         saved_scan_count = conn.execute("SELECT COUNT(*) FROM scan_log").fetchone()[0]
     return render_template(
-        "index.html", live=bool(HIBP_API_KEY), vt=bool(VT_API_KEY),
+        "index.html", live=True, vt=bool(VT_API_KEY),
         guides=GUIDES, saved_scan_count=saved_scan_count,
     )
 
