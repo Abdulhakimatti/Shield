@@ -1,4 +1,18 @@
 (function () {
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    var savedTheme = localStorage.getItem('dg-theme');
+    if (savedTheme === 'light') document.body.classList.add('light-mode');
+    themeToggle.setAttribute('aria-label', document.body.classList.contains('light-mode') ? 'تفعيل الوضع الداكن' : 'تفعيل الوضع الفاتح');
+    themeToggle.querySelector('span').textContent = document.body.classList.contains('light-mode') ? '☾' : '☼';
+    themeToggle.addEventListener('click', function () {
+      var lightMode = document.body.classList.toggle('light-mode');
+      localStorage.setItem('dg-theme', lightMode ? 'light' : 'dark');
+      themeToggle.setAttribute('aria-label', lightMode ? 'تفعيل الوضع الداكن' : 'تفعيل الوضع الفاتح');
+      themeToggle.querySelector('span').textContent = lightMode ? '☾' : '☼';
+    });
+  }
+
   var search = document.getElementById('guideSearch');
   if (search) {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.guide-item'));

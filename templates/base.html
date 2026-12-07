@@ -22,42 +22,36 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav me-auto align-items-lg-center gap-lg-1">
+        <ul class="navbar-nav nav-main-links align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">الرئيسية</a></li>
-          <li class="nav-item dropdown">
-            <button class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">مكتبة الأمان</button>
-            <ul class="dropdown-menu dropdown-menu-end nav-library">
-              {% for category, items in guide_groups.items() %}
-                <li><h6 class="dropdown-header">{{ category }}</h6></li>
-                {% for item in items %}<li><a class="dropdown-item" href="{{ url_for('guide', slug=item.slug) }}">{{ item.title }}</a></li>{% endfor %}
-                {% if not loop.last %}<li><hr class="dropdown-divider"></li>{% endif %}
-              {% endfor %}
-            </ul>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#tools">كيف يعمل</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#library">الأدلة</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">عن المشروع</a></li>
+        </ul>
+        <div class="nav-actions">
           {% if session.get('user_id') %}
-            <li class="nav-item"><span class="nav-link">{{ session.get('user_email') }}</span></li>
-            <li class="nav-item">
+            <span class="nav-link nav-user-email">{{ session.get('user_email') }}</span>
+            <span class="nav-item">
               <form method="post" action="{{ url_for('account_logout') }}" class="m-0">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button class="nav-link">تسجيل الخروج</button>
               </form>
-            </li>
+            </span>
           {% else %}
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('register_account') }}">إنشاء حساب</a></li>
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('account_login') }}">دخول المستخدم</a></li>
+            <a class="nav-link" href="{{ url_for('account_login') }}">تسجيل الدخول</a>
           {% endif %}
           {% if session.get('is_admin') %}
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('view_records') }}">السجلات</a></li>
-            <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('view_records') }}">السجلات</a>
+            <span class="nav-item">
               <form method="post" action="{{ url_for('logout') }}" class="m-0">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button class="nav-link">تسجيل الخروج</button>
               </form>
-            </li>
+            </span>
           {% endif %}
-        </ul>
-        <a class="btn btn-nav-cta" href="{{ url_for('home') }}#tools">ابدأ الفحص <span aria-hidden="true">←</span></a>
+          <a class="btn btn-nav-cta" href="{{ url_for('home') }}#tools">ابدأ الآن</a>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الفاتح" title="تبديل الوضع"><span aria-hidden="true">☼</span></button>
+        </div>
       </div>
     </div>
   </nav>
