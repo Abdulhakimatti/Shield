@@ -198,7 +198,12 @@ def check_email_leaks(email: str):
 # ----------------------------------------------------------------- المسارات
 @app.route("/")
 def home():
-    return render_template("index.html", live=bool(HIBP_API_KEY), vt=bool(VT_API_KEY), guides=GUIDES)
+    with get_db() as conn:
+        saved_scan_count = conn.execute("SELECT COUNT(*) FROM scan_log").fetchone()[0]
+    return render_template(
+        "index.html", live=bool(HIBP_API_KEY), vt=bool(VT_API_KEY),
+        guides=GUIDES, saved_scan_count=saved_scan_count,
+    )
 
 
 @app.route("/about")

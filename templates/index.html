@@ -26,7 +26,18 @@
   </div>
 </section>
 
-<section class="stats-band mb-5"><div class="row g-3 text-center"><div class="col-4"><strong>5</strong><span>أنواع للفحص</span></div><div class="col-4"><strong>19</strong><span>دليلًا عمليًا</span></div><div class="col-4"><strong>0</strong><span>كلمات مرور محفوظة</span></div></div></section>
+<section class="stats-band stats-dashboard mb-5" aria-label="إحصاءات الموقع">
+  <div class="stats-main">
+    <span class="stats-indicator" aria-hidden="true"></span>
+    <strong>{{ "{:,}".format(saved_scan_count) }}</strong>
+    <div class="stats-label"><span>سجلات فحص البريد المحفوظة</span><small>حُفظت بموافقة المستخدم</small></div>
+  </div>
+  <div class="stats-details">
+    <div><span>أدوات الفحص</span><strong>5</strong></div>
+    <div><span>أدلة الأمان</span><strong>19</strong></div>
+    <div><span>كلمات مرور محفوظة</span><strong>0</strong></div>
+  </div>
+</section>
 
 <section id="library" class="section-block mb-5">
   <div class="section-heading"><div><span class="section-kicker">مكتبة المعرفة</span><h2>دليل الأمان الرقمي</h2><p>19 صفحة بموضوعات مستقلة تساعدك على اتخاذ خطوات واضحة.</p></div></div>
