@@ -246,6 +246,9 @@ body.light-mode .footer-official{color:#84245e!important}
 body.light-mode .footer-visitors{color:#706784}
 body.light-mode .footer-visitors strong{color:#008a9b}
 @media(max-width:575.98px){.footer-meta{width:100%;justify-content:space-between}}
+.about-symbol-large{width:clamp(112px,16vw,160px);height:auto;aspect-ratio:1;border-radius:26px;background:transparent;font-size:inherit;box-shadow:0 12px 32px rgba(188,108,255,.18)}
+.about-symbol-large img{width:100%;height:100%;border-radius:inherit;object-fit:contain}
+@media(max-width:575.98px){.about-symbol-large{width:112px;border-radius:22px}}
 .nav-actions .telegram-nav-contact{margin:0;padding:.42rem .75rem;border-color:rgba(188,108,255,.58);background:rgba(188,108,255,.06);font-size:.82rem}
 .nav-actions .telegram-nav-contact:hover,.nav-actions .telegram-nav-contact:focus-visible{background:rgba(188,108,255,.15);color:#fff!important}
 @media(min-width:992px) and (max-width:1199.98px){.nav-actions .telegram-nav-contact{padding:.38rem .55rem;font-size:.72rem}}
