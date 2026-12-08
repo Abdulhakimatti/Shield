@@ -144,3 +144,14 @@ body.light-mode .password-tabs,body.light-mode .password-tab-panel{background:#f
 body.light-mode .password-tab.active{background:#eee4fa;color:#84245e}
 body.light-mode .password-quiz label{color:#504663}
 @media(max-width:575.98px){.password-workspace{padding:1rem;border-radius:15px}.password-panel{padding:1rem}.password-workspace-heading{align-items:flex-start}.password-lock{width:42px;height:42px}.password-tabs{width:100%}.password-tab{flex:1;padding:.5rem .4rem;font-size:.9rem}}
+
+/* Balanced two-column layout for the remaining scan tools */
+#tools>.row.g-3>[class*="col-"]{display:flex}
+#tools>.row.g-3 .tool-card{display:flex;flex:1;flex-direction:column;min-height:100%;border-radius:18px}
+#tools>.row.g-3 .tool-card h3{margin-top:.8rem}
+#tools>.row.g-3 .tool-card p{min-height:3.2rem}
+#tools>.row.g-3 .tool-card form{margin-top:auto}
+#tools>.row.g-3 .tool-card .btn-dg{min-height:44px;border-radius:10px;background:linear-gradient(100deg,#ff5ca8,#f044a3);color:#0b0f2b;box-shadow:0 6px 18px rgba(255,92,168,.14)}
+#tools>.row.g-3 .tool-card .btn-dg:hover,#tools>.row.g-3 .tool-card .btn-dg:focus{background:#ff86bd;box-shadow:0 0 20px rgba(255,92,168,.28)}
+body.light-mode #tools>.row.g-3 .tool-card .btn-dg{background:#b00050;color:#fff}
+body.light-mode #tools>.row.g-3 .tool-card .btn-dg:hover{background:#c20a60}
