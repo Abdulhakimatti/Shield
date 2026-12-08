@@ -89,3 +89,58 @@ body.light-mode .stats-dashboard{background:linear-gradient(110deg,#0b0f2b,#1710
 body.light-mode .stats-main>strong{color:#ff5ca8}
 body.light-mode .stats-details strong{color:#00f0ff}
 @media(max-width:767.98px){.stats-dashboard{align-items:stretch;flex-direction:column;gap:.8rem;padding:1rem}.stats-details{justify-content:space-between;border-inline-start:0;border-top:1px solid #263b40;padding: .8rem 0 0}.stats-main{flex-wrap:wrap}.stats-label{flex:1 1 100%}}
+
+/* Password checker, secure generator, and learning tabs */
+.password-workspace{padding:clamp(1rem,2.5vw,1.8rem);border:1px solid rgba(188,108,255,.32);border-radius:20px;background:radial-gradient(circle at 0 0,rgba(188,108,255,.1),transparent 30%),linear-gradient(135deg,#101127,#0b0f2b 65%,#17102f);box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.password-workspace-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+.password-workspace-heading h3{margin:.2rem 0;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff}
+.password-workspace-heading p{margin:0;color:#c0b5d4}
+.password-lock{display:grid;place-items:center;width:52px;height:52px;border:1px solid rgba(188,108,255,.3);border-radius:15px;background:rgba(188,108,255,.12);font-size:1.5rem}
+.password-panel{height:100%;padding:clamp(1rem,2vw,1.5rem);border:1px solid #49376c;border-radius:14px;background:linear-gradient(145deg,#17172a,#13142c);color:#f7f1ff}
+.password-checker-panel{border-top:4px solid #bc6cff}
+.password-generator-panel{border-top:4px solid #ff5ca8}
+.password-panel h4{margin:0 0 1.1rem;font-size:1.12rem;font-weight:700;color:#fff}
+.password-input-group .form-control{min-height:48px}
+.password-strength-track{height:8px;margin:1rem 0 .45rem;overflow:hidden;border-radius:999px;background:#30303a}
+.password-strength-track>span{display:block;width:0;height:100%;border-radius:inherit;background:#ff5ca8;transition:width .2s,background-color .2s}
+.password-strength-track[data-strength="medium"]>span{background:#ffb86b}
+.password-strength-track[data-strength="good"]>span{background:#bc6cff}
+.password-strength-track[data-strength="strong"]>span{background:#00f0ff}
+.password-strength-text{min-height:1.6em;margin:0 0 .85rem;color:#c0b5d4;font-size:.86rem}
+.password-rules-title{margin:0 0 .45rem;font-size:.95rem;font-weight:700;color:#fff}
+.password-rules{display:grid;gap:.24rem;padding:0;margin:0 0 1rem;list-style:none}
+.password-rules li{display:flex;align-items:center;gap:.45rem;color:#bcb4c8;font-size:.86rem}
+.password-rules li span{width:1.1rem;text-align:center;color:#ffb86b;font-weight:700}
+.password-rules li.is-met{color:#c9fff9}
+.password-rules li.is-met span{color:#00f0ff}
+.password-check-button{min-width:145px}
+.password-generator-panel .form-label,.password-symbol-option .form-check-label{color:#f0e7f8}
+.password-length-range{accent-color:#00f0ff}
+.password-symbol-option .form-check-input{accent-color:#bc6cff}
+.btn-generator{border:0;background:#5315ad;color:#fff;font-weight:700}
+.btn-generator:hover,.btn-generator:focus{background:#6d25d3;color:#fff;box-shadow:0 0 18px rgba(188,108,255,.25)}
+.generated-password-group .form-control{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.password-tabs{display:flex;gap:.35rem;width:max-content;max-width:100%;padding:.3rem;margin-bottom:.75rem;border:1px solid rgba(188,108,255,.22);border-radius:12px;background:#15102c}
+.password-tab{padding:.55rem .9rem;border:0;border-radius:9px;background:transparent;color:#d9b8ff;font:inherit;font-weight:600;cursor:pointer}
+.password-tab:hover{color:#00f0ff}
+.password-tab.active{background:rgba(188,108,255,.16);color:#ff86bd;box-shadow:inset 0 -2px #ff5ca8}
+.password-tab-panel{padding:1rem 1.1rem;border:1px solid rgba(188,108,255,.22);border-radius:13px;background:rgba(15,14,38,.62);color:#e9e1f2}
+.password-tip-list{display:grid;gap:.4rem;padding-inline-start:1.3rem}
+.password-tip-list li::marker{color:#00f0ff}
+.password-quiz{display:grid;gap:.8rem}
+.password-quiz fieldset{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1rem;padding:.7rem 0;border-bottom:1px solid rgba(188,108,255,.16)}
+.password-quiz legend{width:100%;margin:0;font-weight:600;font-size:.92rem;color:#fff}
+.password-quiz label{display:inline-flex;align-items:center;gap:.35rem;color:#d6cce6;font-size:.9rem}
+.password-quiz input{accent-color:#00f0ff}
+.password-quiz-result{min-height:1.5em;margin:0;color:#00f0ff;font-weight:600}
+body.light-mode .password-workspace{background:linear-gradient(135deg,#f4effb,#fff 65%,#fff4f8);border-color:#ded0f0}
+body.light-mode .password-workspace-heading h3,body.light-mode .password-panel h4,body.light-mode .password-rules-title,body.light-mode .password-quiz legend{color:#201639}
+body.light-mode .password-workspace-heading p,body.light-mode .password-strength-text{color:#706784}
+body.light-mode .password-panel{background:#fff;color:#201639;border-color:#e5d8f2;box-shadow:0 8px 24px rgba(32,22,57,.06)}
+body.light-mode .password-rules li{color:#706784}
+body.light-mode .password-rules li.is-met{color:#155f58}
+body.light-mode .password-generator-panel .form-label,body.light-mode .password-symbol-option .form-check-label,body.light-mode .password-quiz legend{color:#201639}
+body.light-mode .password-tabs,body.light-mode .password-tab-panel{background:#f7f2fc;border-color:#e5d8f2;color:#34234d}
+body.light-mode .password-tab.active{background:#eee4fa;color:#84245e}
+body.light-mode .password-quiz label{color:#504663}
+@media(max-width:575.98px){.password-workspace{padding:1rem;border-radius:15px}.password-panel{padding:1rem}.password-workspace-heading{align-items:flex-start}.password-lock{width:42px;height:42px}.password-tabs{width:100%}.password-tab{flex:1;padding:.5rem .4rem;font-size:.9rem}}

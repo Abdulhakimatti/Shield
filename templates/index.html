@@ -17,8 +17,62 @@
 
 <section id="tools" class="section-block mb-5">
   <div class="section-heading"><div><span class="section-kicker">أدوات تفاعلية</span><h2>افحص مؤشرات المخاطر</h2><p>اختر نوع الفحص، وأدخل البيانات المطلوبة لمعرفة الخطوات التالية.</p></div></div>
+  <section class="password-workspace mb-4" aria-labelledby="passwordWorkspaceTitle">
+    <div class="password-workspace-heading"><div><span class="section-kicker">حماية الحسابات</span><h3 id="passwordWorkspaceTitle">فاحص كلمة المرور</h3><p>لا تُرسل كلمة المرور كما هي؛ نستخدم بصمتها للتحقق من التسريبات.</p></div><span class="password-lock" aria-hidden="true">🔐</span></div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-7">
+        <section class="password-panel password-checker-panel h-100" aria-labelledby="passwordCheckTitle">
+          <h4 id="passwordCheckTitle">اكتب كلمة المرور</h4>
+          <form method="post" action="{{ url_for('check_password') }}" autocomplete="off">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="input-group password-input-group"><input id="password" name="password" type="password" class="form-control" maxlength="256" required autocomplete="off" aria-describedby="passwordPrivacy"><button class="btn btn-outline-secondary reveal-password" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg class="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg></button></div>
+            <div class="password-strength-track" role="progressbar" aria-label="قوة كلمة المرور" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="passwordStrengthBar"></span></div>
+            <p id="passwordStrengthText" class="password-strength-text" aria-live="polite">ابدأ الكتابة لمعرفة مستوى القوة</p>
+            <h5 class="password-rules-title">اجعل كلمة المرور تتضمن:</h5>
+            <ul class="password-rules" id="passwordRules">
+              <li data-rule="length"><span aria-hidden="true">×</span> 12 حرفًا أو أكثر</li>
+              <li data-rule="upper"><span aria-hidden="true">×</span> حرفًا كبيرًا لاتينيًا</li>
+              <li data-rule="lower"><span aria-hidden="true">×</span> حرفًا صغيرًا لاتينيًا</li>
+              <li data-rule="number"><span aria-hidden="true">×</span> رقمًا</li>
+              <li data-rule="symbol"><span aria-hidden="true">×</span> رمزًا خاصًا</li>
+            </ul>
+            <button class="btn btn-dg password-check-button" type="submit">افحص التسريب</button>
+          </form>
+          <small id="passwordPrivacy" class="privacy-note">كلمة المرور لا تُحفظ. يُرسل أول 5 أحرف من بصمة SHA-1 إلى Have I Been Pwned.</small>
+        </section>
+      </div>
+      <div class="col-lg-5">
+        <section class="password-panel password-generator-panel h-100" aria-labelledby="passwordGeneratorTitle">
+          <h4 id="passwordGeneratorTitle">مولّد كلمات المرور</h4>
+          <label for="passwordLength" class="form-label">الطول: <strong id="passwordLengthValue">16</strong></label>
+          <input id="passwordLength" class="form-range password-length-range" type="range" min="12" max="32" value="16">
+          <div class="form-check password-symbol-option"><input id="includeSymbols" class="form-check-input" type="checkbox" checked><label class="form-check-label" for="includeSymbols">رموز خاصة</label></div>
+          <button id="generatePassword" class="btn btn-generator mt-3" type="button">ولّد كلمة مرور</button>
+          <div class="input-group generated-password-group mt-3"><input id="generatedPassword" class="form-control" type="text" dir="ltr" readonly aria-label="كلمة المرور المولّدة"><button id="copyGeneratedPassword" class="btn btn-outline-secondary" type="button">نسخ</button></div>
+          <small id="generatorStatus" class="privacy-note" aria-live="polite">تُنشأ كلمة المرور داخل متصفحك ولا تُرسل للخادم.</small>
+        </section>
+      </div>
+    </div>
+    <div class="password-learning mt-4">
+      <div class="password-tabs" role="tablist" aria-label="معلومات كلمة المرور">
+        <button class="password-tab active" type="button" id="passwordTipsTab" role="tab" aria-selected="true" aria-controls="passwordTipsPanel" data-password-tab="passwordTipsPanel">نصائح الأمان</button>
+        <button class="password-tab" type="button" id="passwordQuizTab" role="tab" aria-selected="false" aria-controls="passwordQuizPanel" data-password-tab="passwordQuizPanel">اختبر نفسك</button>
+      </div>
+      <section id="passwordTipsPanel" class="password-tab-panel" role="tabpanel" aria-labelledby="passwordTipsTab">
+        <ul class="password-tip-list mb-0"><li>استخدم كلمة مرور مختلفة لكل حساب.</li><li>فضّل عبارة طويلة لا تقل عن 12 حرفًا.</li><li>فعّل التحقق بخطوتين للحسابات المهمة.</li></ul>
+      </section>
+      <section id="passwordQuizPanel" class="password-tab-panel" role="tabpanel" aria-labelledby="passwordQuizTab" hidden>
+        <form id="passwordQuizForm" class="password-quiz">
+          <fieldset><legend>هل تستخدم كلمة مرور مختلفة لكل حساب؟</legend><label><input type="radio" name="uniquePasswords" value="yes"> نعم</label><label><input type="radio" name="uniquePasswords" value="no"> لا</label></fieldset>
+          <fieldset><legend>هل طول كلمة مرورك 12 حرفًا أو أكثر؟</legend><label><input type="radio" name="longPassword" value="yes"> نعم</label><label><input type="radio" name="longPassword" value="no"> لا</label></fieldset>
+          <fieldset><legend>هل فعّلت التحقق بخطوتين؟</legend><label><input type="radio" name="twoFactor" value="yes"> نعم</label><label><input type="radio" name="twoFactor" value="no"> لا</label></fieldset>
+          <button class="btn btn-generator" type="submit">اعرض نتيجتي</button>
+          <p id="passwordQuizResult" class="password-quiz-result" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </section>
   <div class="row g-3">
-    <div class="col-md-6 col-xl-4"><section class="tool-card h-100"><div class="tool-icon icon-purple">🔐</div><h3>كلمة المرور</h3><p>تحقق عبر بصمة آمنة من ظهور كلمة المرور في بيانات مسرّبة.</p><form method="post" action="{{ url_for('check_password') }}" autocomplete="off"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="password" class="form-label">كلمة المرور</label><div class="input-group"><input id="password" name="password" type="password" class="form-control" maxlength="256" required autocomplete="off"><button class="btn btn-outline-secondary reveal-password" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg class="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg></button></div><button class="btn btn-dg w-100 mt-3">افحص الآن</button></form><small class="privacy-note">لا تُحفظ كلمة المرور ولا تُرسل كما هي.</small></section></div>
     <div class="col-md-6 col-xl-4"><section class="tool-card h-100"><div class="tool-icon icon-cyan">✉️</div><h3>البريد الإلكتروني</h3><p>نبحث عن البريد في قاعدة التسريبات المعروفة.</p><form method="post" action="{{ url_for('check_email') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="email" class="form-label">البريد الإلكتروني</label><input id="email" name="email" type="email" class="form-control" maxlength="254" required dir="ltr" placeholder="name@example.com"><div class="form-check mt-3"><input class="form-check-input" type="checkbox" name="save_history" id="save_history"><label class="form-check-label small" for="save_history">أوافق على حفظ نتيجة مقنّعة في السجل</label></div><button class="btn btn-dg w-100 mt-3">افحص الآن</button></form><small class="privacy-note">سيُرسل البريد إلى خدمة خارجية لفحص التسريبات؛ لا نفحص إلا البريد الذي تملكه أو لديك إذن بفحصه.</small>{% if not live %}<small class="demo-note">عرض تجريبي: الفحص الحي غير مفعّل.</small>{% endif %}</section></div>
     <div class="col-md-6 col-xl-4"><section class="tool-card h-100"><div class="tool-icon icon-orange">🔗</div><h3>الرابط</h3><p>تحليل محلي لعلامات قد تشير إلى رابط مضلل دون فتحه.</p><form method="post" action="{{ url_for('check_link') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="url" class="form-label">الرابط المراد فحصه</label><input id="url" name="url" type="text" class="form-control" maxlength="2048" required dir="ltr" placeholder="https://example.com"><button class="btn btn-dg w-100 mt-3">افحص الآن</button></form><small class="privacy-note">لا نزور الرابط ولا نرسل طلبًا إليه.</small></section></div>
     <div class="col-md-6 col-xl-6"><section class="tool-card h-100"><div class="tool-icon icon-green">📱</div><h3>رقم الهاتف</h3><p>تحقق من تنسيق الرقم والدولة المسجل فيها.</p><form method="post" action="{{ url_for('check_phone') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="phone" class="form-label">رقم الهاتف مع مفتاح الدولة</label><input id="phone" name="phone" type="tel" class="form-control" maxlength="25" required dir="ltr" placeholder="+966501234567"><button class="btn btn-dg w-100 mt-3">افحص الآن</button></form><small class="privacy-note">الموقع المسجل لا يحدد مكان الشخص الحالي.</small></section></div>
