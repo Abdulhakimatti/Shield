@@ -87,6 +87,15 @@ def init_db():
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS site_stats (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                visitor_sessions INTEGER NOT NULL DEFAULT 0
+            )
+            """
+        )
+        conn.execute("INSERT OR IGNORE INTO site_stats (id, visitor_sessions) VALUES (1, 0)")
 
 
 init_db()
@@ -121,6 +130,14 @@ def verify_csrf():
             abort(400, "رمز الحماية (CSRF) غير صالح. أعد تحميل الصفحة وحاول مرة أخرى.")
 
 
+@app.before_request
+def count_visitor_session():
+    if request.endpoint == "home" and not session.get("visitor_counted"):
+        with get_db() as conn:
+            conn.execute("UPDATE site_stats SET visitor_sessions = visitor_sessions + 1 WHERE id = 1")
+        session["visitor_counted"] = True
+
+
 @app.after_request
 def security_headers(resp):
     resp.headers["X-Content-Type-Options"] = "nosniff"
@@ -135,7 +152,11 @@ def navigation_data():
     groups = {}
     for guide in GUIDES:
         groups.setdefault(guide["category"], []).append(guide)
-    return {"guide_groups": groups}
+    with get_db() as conn:
+        visitor_count = conn.execute(
+            "SELECT visitor_sessions FROM site_stats WHERE id = 1"
+        ).fetchone()[0]
+    return {"guide_groups": groups, "visitor_count": visitor_count}
 
 
 # -------------------------------------------------------- فحص كلمة المرور (حقيقي)
