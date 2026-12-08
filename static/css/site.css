@@ -145,6 +145,31 @@ body.light-mode .password-tab.active{background:#eee4fa;color:#84245e}
 body.light-mode .password-quiz label{color:#504663}
 @media(max-width:575.98px){.password-workspace{padding:1rem;border-radius:15px}.password-panel{padding:1rem}.password-workspace-heading{align-items:flex-start}.password-lock{width:42px;height:42px}.password-tabs{width:100%}.password-tab{flex:1;padding:.5rem .4rem;font-size:.9rem}}
 
+/* Clearer tips and self-check section below the password tools */
+.password-learning{padding:1rem;border:1px solid rgba(188,108,255,.25);border-radius:15px;background:linear-gradient(120deg,rgba(13,14,39,.68),rgba(24,16,47,.62))}
+.password-tabs{margin-inline-start:auto;border-radius:999px;padding:.28rem;background:#0b0f2b}
+.password-tab{min-width:125px;text-align:center;border-radius:999px}
+.password-tab.active{background:linear-gradient(110deg,rgba(188,108,255,.2),rgba(255,92,168,.12));box-shadow:inset 0 -2px #ff5ca8,0 0 14px rgba(188,108,255,.08)}
+.password-tab-panel{padding:1rem;border-radius:12px}
+.password-tip-list{grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none}
+.password-tip-list li{position:relative;min-height:100%;padding:.75rem .85rem .75rem 2rem;border:1px solid rgba(188,108,255,.18);border-inline-start:2px solid #00f0ff;border-radius:10px;background:rgba(188,108,255,.07);line-height:1.65}
+.password-tip-list li::after{content:"✓";position:absolute;inset-inline-end:.65rem;top:.7rem;color:#00f0ff;font-weight:700}
+.password-tip-list li{padding-inline-end:2rem}
+.password-quiz{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.password-quiz fieldset{display:flex;align-content:flex-start;align-items:center;gap:.6rem .8rem;min-height:105px;padding:.8rem;border:1px solid rgba(188,108,255,.2);border-radius:10px;background:rgba(188,108,255,.06)}
+.password-quiz legend{font-size:.88rem}
+.password-quiz label{padding:.25rem .55rem;border:1px solid rgba(188,108,255,.18);border-radius:999px;background:rgba(11,15,43,.62)}
+.password-quiz .btn-generator{justify-self:start}
+.password-quiz-result{grid-column:1/-1;padding:.45rem 0}
+body.light-mode .password-learning{background:linear-gradient(120deg,#faf7ff,#fff5f9);border-color:#e5d8f2}
+body.light-mode .password-tabs{background:#eee7f7}
+body.light-mode .password-tab-panel{background:#fff;border-color:#e5d8f2}
+body.light-mode .password-tip-list li{background:#faf7ff;border-color:#e5d8f2;border-inline-start-color:#00aebe}
+body.light-mode .password-tip-list li::after{color:#008a9b}
+body.light-mode .password-quiz fieldset{background:#faf7ff;border-color:#e5d8f2}
+body.light-mode .password-quiz label{background:#fff;border-color:#e5d8f2}
+@media(max-width:767.98px){.password-tip-list,.password-quiz{grid-template-columns:1fr}.password-quiz fieldset{min-height:0}.password-quiz-result{grid-column:auto}}
+
 /* Balanced two-column layout for the remaining scan tools */
 #tools>.row.g-3>[class*="col-"]{display:flex}
 #tools>.row.g-3 .tool-card{display:flex;flex:1;flex-direction:column;min-height:100%;border-radius:18px}
