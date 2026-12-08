@@ -180,3 +180,20 @@ body.light-mode .password-quiz label{background:#fff;border-color:#e5d8f2}
 #tools>.row.g-3 .tool-card .btn-dg:hover,#tools>.row.g-3 .tool-card .btn-dg:focus{background:#ff86bd;box-shadow:0 0 20px rgba(255,92,168,.28)}
 body.light-mode #tools>.row.g-3 .tool-card .btn-dg{background:#b00050;color:#fff}
 body.light-mode #tools>.row.g-3 .tool-card .btn-dg:hover{background:#c20a60}
+
+/* Match the secondary scan cards to the password checker workspace */
+.other-tools-grid>[class*="col-"]{display:flex}
+body:not(.light-mode) .other-tools-grid .tool-card{background:linear-gradient(145deg,#17172f,#11132c);border:1px solid rgba(188,108,255,.35);border-top:3px solid rgba(188,108,255,.65);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.2);transition:border-color .2s,box-shadow .2s,transform .2s}
+body:not(.light-mode) .other-tools-grid .tool-card:hover{transform:translateY(-2px);border-color:rgba(188,108,255,.72);box-shadow:0 14px 32px rgba(0,0,0,.26),0 0 18px rgba(188,108,255,.08)}
+body:not(.light-mode) .other-tools-grid .tool-icon{background:rgba(188,108,255,.14);border:1px solid rgba(188,108,255,.18);box-shadow:0 0 16px rgba(188,108,255,.08)}
+body:not(.light-mode) .other-tools-grid .tool-card h3{color:#fff}
+body:not(.light-mode) .other-tools-grid .tool-card p{color:#c9bddb}
+body:not(.light-mode) .other-tools-grid .tool-card .privacy-note{color:#c4b5d9}
+body:not(.light-mode) .other-tools-grid .tool-card .form-control{background:#0b0f2b;color:#f7f1ff;border-color:#49376c;border-radius:10px}
+body:not(.light-mode) .other-tools-grid .tool-card .form-control:focus{border-color:#00f0ff;box-shadow:0 0 0 .2rem rgba(0,240,255,.14)}
+body:not(.light-mode) .other-tools-grid .tool-card .form-check{padding:.65rem .75rem .65rem 2rem;border:1px solid rgba(188,108,255,.18);border-radius:10px;background:rgba(188,108,255,.05)}
+body:not(.light-mode) .other-tools-grid .tool-card input[type="file"]::file-selector-button{background:#201638;color:#e4d5ff;border:0;border-inline-end:1px solid #49376c}
+body.light-mode .other-tools-grid .tool-card{border-color:#e4d8f2;border-top:3px solid #bc6cff;border-radius:16px;box-shadow:0 8px 24px rgba(32,22,57,.06)}
+body.light-mode .other-tools-grid .tool-icon{background:#f1eafb;border-color:#e4d8f2}
+body.light-mode .other-tools-grid .tool-card .form-check{padding:.65rem .75rem .65rem 2rem;border:1px solid #e8def3;border-radius:10px;background:#fbf9fe}
+body.light-mode .other-tools-grid .tool-card input[type="file"]::file-selector-button{background:#f1eafb;color:#51329d;border:0;border-inline-end:1px solid #e4d8f2}
