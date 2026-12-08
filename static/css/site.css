@@ -246,3 +246,7 @@ body.light-mode .footer-official{color:#84245e!important}
 body.light-mode .footer-visitors{color:#706784}
 body.light-mode .footer-visitors strong{color:#008a9b}
 @media(max-width:575.98px){.footer-meta{width:100%;justify-content:space-between}}
+.nav-actions .telegram-nav-contact{margin:0;padding:.42rem .75rem;border-color:rgba(188,108,255,.58);background:rgba(188,108,255,.06);font-size:.82rem}
+.nav-actions .telegram-nav-contact:hover,.nav-actions .telegram-nav-contact:focus-visible{background:rgba(188,108,255,.15);color:#fff!important}
+@media(min-width:992px) and (max-width:1199.98px){.nav-actions .telegram-nav-contact{padding:.38rem .55rem;font-size:.72rem}}
+@media(max-width:991.98px){.nav-actions .telegram-nav-contact{align-self:flex-start}}

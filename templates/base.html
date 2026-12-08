@@ -49,6 +49,7 @@
               </form>
             </span>
           {% endif %}
+          <a class="telegram-contact telegram-nav-contact" href="https://t.me/+XrzBJ3T0ikcwMjA0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>تواصل عبر تيليجرام</a>
           <a class="btn btn-nav-cta" href="{{ url_for('home') }}#tools">ابدأ الفحص <span aria-hidden="true">←</span></a>
           <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الفاتح" title="تبديل الوضع"><span aria-hidden="true">☼</span></button>
         </div>
@@ -75,7 +76,7 @@
           <div class="col-lg-7">
             <div class="footer-links-heading">روابط تهمك</div>
             <div class="footer-links"><a href="{{ url_for('about') }}">عن المشروع</a><a href="{{ url_for('home') }}#tools">أدوات الفحص</a><a href="{{ url_for('home') }}#library">نصائح الأمان</a><a href="{{ url_for('login') }}">دخول المشرف</a></div>
-            <div class="footer-contact-row"><a class="telegram-contact" href="https://t.me/+XrzBJ3T0ikcwMjA0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>تواصل عبر تيليجرام</a><a class="footer-support-link" href="https://t.me/+XrzBJ3T0ikcwMjA0" target="_blank" rel="noopener noreferrer">دعم التطبيق</a></div>
+            <div class="footer-contact-row"><a class="footer-support-link" href="https://t.me/+XrzBJ3T0ikcwMjA0" target="_blank" rel="noopener noreferrer">دعم التطبيق</a></div>
           </div>
         </div>
         <div class="footer-bottom"><span class="footer-advice">المعلومات إرشادية؛ نتيجة الفحص مؤشر يساعدك ولا يضمن السلامة الكاملة.</span><div class="footer-meta"><span class="footer-visitors"><span>الزوار</span><strong>{{ "{:,}".format(visitor_count) }}</strong></span><a class="footer-back-top" href="#top">العودة للأعلى <span aria-hidden="true">↑</span></a></div></div>
