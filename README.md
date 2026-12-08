@@ -52,24 +52,51 @@ http://127.0.0.1:5000
 
 ## صور من الموقع
 
-### الصفحة الرئيسية
-![الصفحة الرئيسية](docs/screenshots/home.png)
+### الصفحات والأدوات
+
+| الصفحة الرئيسية | أدوات الفحص | صفحة عن درع |
+|---|---|---|
+| ![الصفحة الرئيسية](docs/screenshots/home.png) | ![أدوات الفحص](docs/screenshots/tools-grid.png) | ![عن درع](docs/screenshots/about-page.png) |
+
+| فاحص كلمة المرور | دليل الأمان | متابعة الدليل |
+|---|---|---|
+| ![فاحص كلمة المرور](docs/screenshots/password-checker.png) | ![دليل الأمان](docs/screenshots/guide-library.png) | ![متابعة دليل الأمان](docs/screenshots/guide-library-more.png) |
+
+| الخصوصية والتذييل |
+|---|
+| ![الخصوصية والتذييل](docs/screenshots/privacy-footer.png) |
 
 ### نتائج فحص كلمة المرور
-| كلمة المرور غير موجودة في التسريبات | كلمة المرور ظهرت في التسريبات |
-|---|---|
-| ![نتيجة آمنة](docs/screenshots/password-safe.png) | ![نتيجة مسرّبة](docs/screenshots/password-leaked.png) |
 
-### أدوات أخرى
-| البريد الإلكتروني | رقم الهاتف | الرابط | الملف |
-|---|---|---|---|
-| ![فحص البريد](docs/screenshots/email-demo.png) | ![فحص الهاتف](docs/screenshots/phone-check.png) | ![فحص الرابط](docs/screenshots/link-check.png) | ![فحص الملف](docs/screenshots/file-check.png) |
+| كلمة المرور غير ظاهرة في التسريبات | كلمة المرور ظهرت في التسريبات |
+|---|---|
+| ![نتيجة كلمة مرور غير مسربة](docs/screenshots/password-safe.png) | ![نتيجة كلمة مرور مسربة](docs/screenshots/password-leaked.png) |
+
+### نتائج البريد الإلكتروني
+
+| البريد غير موجود في التسريبات | البريد موجود في تسريبات |
+|---|---|
+| ![نتيجة البريد غير المسرب](docs/screenshots/email-demo.png) | ![نتيجة البريد المسرب](docs/screenshots/email-breaches.png) |
+
+### نتائج فحص الرابط والهاتف والملف
+
+| رابط سليم | رابط مشبوه |
+|---|---|
+| ![نتيجة الرابط](docs/screenshots/link-check.png) | ![نتيجة الرابط المشبوه](docs/screenshots/link-warning.png) |
+
+| رقم هاتف صحيح | رقم هاتف غير صحيح |
+|---|---|
+| ![نتيجة رقم الهاتف](docs/screenshots/phone-check.png) | ![نتيجة رقم الهاتف غير الصحيح](docs/screenshots/phone-invalid.png) |
+
+| ملف لم يُعرف لدى VirusTotal | ملف لم يُكتشف كخبيث |
+|---|---|
+| ![ملف غير معروف لدى VirusTotal](docs/screenshots/file-unknown.png) | ![نتيجة فحص الملف](docs/screenshots/file-check.png) |
 
 ## بيانات المتدرب
 
 - **الاسم الكامل:** عبدالحكيم عبدالله مهدي عاتي
 - **الرقم الأكاديمي:** 445231502
-- **رقم الشعبة:** غير مذكور
+- **رقم الشعبة:** 66334
 - **الجهة الأكاديمية:** الكلية التقنية — تخصص تطوير البرمجيات وتقنية المعلومات
 
 ## التسليم والنشر
