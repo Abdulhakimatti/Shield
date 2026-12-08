@@ -52,8 +52,6 @@ http://127.0.0.1:5000
 
 ## صور من الموقع
 
-### الصفحات والأدوات
-
 | الصفحة الرئيسية | أدوات الفحص | صفحة عن درع |
 |---|---|---|
 | ![الصفحة الرئيسية](docs/screenshots/home.png) | ![أدوات الفحص](docs/screenshots/tools-grid.png) | ![عن درع](docs/screenshots/about-page.png) |
