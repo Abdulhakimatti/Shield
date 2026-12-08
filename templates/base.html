@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
-  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+  <nav id="top" class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
     <div class="container">
       <a class="navbar-brand" href="{{ url_for('home') }}"><span class="brand-mark"><img src="{{ url_for('static', filename='img/shield-icon.svg') }}" alt="" aria-hidden="true"></span> دَرْع</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="فتح القائمة">
@@ -24,8 +24,8 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav nav-main-links align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">الرئيسية</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#tools">كيف يعمل</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#library">الأدلة</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#tools">الفحص الآن</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#library">نصائح الأمان</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">عن المشروع</a></li>
         </ul>
         <div class="nav-actions">
@@ -65,11 +65,20 @@
 
   <footer class="site-footer mt-5">
     <div class="container py-4">
-      <div class="row align-items-center g-3">
-        <div class="col-md-7"><strong><img class="footer-brand-icon" src="{{ url_for('static', filename='img/shield-icon.svg') }}" alt="" aria-hidden="true"> دَرْع</strong><p class="mb-0 small">معرفة رقمية تساعدك على حماية بياناتك وحساباتك.</p></div>
-        <div class="col-md-5 text-md-start"><a href="{{ url_for('about') }}">عن المشروع</a><span class="footer-dot">•</span><a href="{{ url_for('home') }}#tools">أدوات الفحص</a><span class="footer-dot">•</span><a href="{{ url_for('login') }}">دخول المشرف</a></div>
+      <div class="footer-shell">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <a class="footer-brand" href="{{ url_for('home') }}"><span class="footer-brand-mark"><img src="{{ url_for('static', filename='img/shield-icon.svg') }}" alt="" aria-hidden="true"></span><span><strong>دَرْع</strong><small>معرفة رقمية تحمي حساباتك</small></span></a>
+            <a class="footer-vision" href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener noreferrer"><span class="footer-vision-mark">2030</span><span>رؤية السعودية<br><strong>طموح وطن</strong></span></a>
+          </div>
+          <div class="col-lg-7">
+            <div class="footer-links-heading">روابط تهمك</div>
+            <div class="footer-links"><a href="{{ url_for('about') }}">عن المشروع</a><a href="{{ url_for('home') }}#tools">أدوات الفحص</a><a href="{{ url_for('home') }}#library">نصائح الأمان</a><a href="{{ url_for('login') }}">دخول المشرف</a></div>
+            <div class="footer-contact-row"><a class="telegram-contact" href="https://t.me/+XrzBJ3T0ikcwMjA0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>تواصل عبر تيليجرام</a><a class="footer-support-link" href="https://t.me/+XrzBJ3T0ikcwMjA0" target="_blank" rel="noopener noreferrer">دعم التطبيق</a></div>
+          </div>
+        </div>
+        <div class="footer-bottom"><span>المعلومات إرشادية؛ نتيجة الفحص مؤشر يساعدك ولا يضمن السلامة الكاملة.</span><a class="footer-back-top" href="#top">العودة للأعلى <span aria-hidden="true">↑</span></a></div>
       </div>
-      <div class="footer-bottom small mt-3 pt-3">المعلومات إرشادية؛ نتيجة الفحص مؤشر يساعدك ولا تضمن السلامة الكاملة.</div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

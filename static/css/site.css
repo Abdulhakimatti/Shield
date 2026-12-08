@@ -197,3 +197,43 @@ body.light-mode .other-tools-grid .tool-card{border-color:#e4d8f2;border-top:3px
 body.light-mode .other-tools-grid .tool-icon{background:#f1eafb;border-color:#e4d8f2}
 body.light-mode .other-tools-grid .tool-card .form-check{padding:.65rem .75rem .65rem 2rem;border:1px solid #e8def3;border-radius:10px;background:#fbf9fe}
 body.light-mode .other-tools-grid .tool-card input[type="file"]::file-selector-button{background:#f1eafb;color:#51329d;border:0;border-inline-end:1px solid #e4d8f2}
+
+.telegram-contact{display:inline-flex;align-items:center;gap:.45rem;margin-inline-start:1rem;padding:.35rem .8rem;border:1px solid rgba(188,108,255,.7);border-radius:999px;background:rgba(11,15,43,.55);color:#f5eaff!important;font-size:.9rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s,border-color .2s,box-shadow .2s}
+.telegram-contact svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.telegram-contact:hover,.telegram-contact:focus-visible{border-color:#ff5ca8;background:rgba(188,108,255,.16);box-shadow:0 0 14px rgba(188,108,255,.2);color:#ffb5d7!important;text-decoration:none}
+@media(max-width:767.98px){.telegram-contact{margin-inline-start:0}}
+
+.footer-shell{position:relative;overflow:hidden;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(188,108,255,.2);border-radius:22px;background:radial-gradient(circle at 100% 0,rgba(188,108,255,.1),transparent 34%),linear-gradient(135deg,rgba(17,18,43,.92),rgba(8,10,29,.96));box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.footer-brand{display:inline-flex;align-items:center;gap:.8rem;color:#fff!important;text-decoration:none!important}
+.footer-brand-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(188,108,255,.3);border-radius:15px;background:rgba(188,108,255,.12)}
+.footer-brand-mark img{width:30px;height:30px;filter:drop-shadow(0 0 7px rgba(255,92,168,.42))}
+.footer-brand strong{display:block;font-size:1.2rem;line-height:1.35}
+.footer-brand small{display:block;color:#bdb3ce;font-size:.82rem}
+.footer-vision{display:inline-flex;align-items:center;gap:.65rem;margin-top:1rem;padding:.4rem .7rem;border:1px solid rgba(255,255,255,.09);border-radius:12px;color:#c9c2d5!important;font-size:.72rem;line-height:1.35;text-decoration:none!important;opacity:.82;transition:opacity .2s,border-color .2s}
+.footer-vision:hover{opacity:1;border-color:rgba(0,240,255,.35)}
+.footer-vision-mark{font-size:1.6rem;font-weight:800;letter-spacing:-.08em;color:#e7e1ee}
+.footer-vision strong{font-size:.68rem;letter-spacing:.04em}
+.footer-links-heading{margin-bottom:.55rem;color:#fff;font-size:.9rem;font-weight:700}
+.footer-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.footer-links a,.footer-support-link{color:#d4c5e8!important;font-size:.88rem;text-decoration:none!important;transition:color .2s}
+.footer-links a:hover,.footer-support-link:hover{color:#00f0ff!important}
+.footer-contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1rem}
+.telegram-contact{margin:0;padding:.45rem 1rem;border-color:rgba(188,108,255,.65);background:rgba(8,10,29,.76);color:#f5eaff!important;text-decoration:none!important}
+.telegram-contact:hover,.telegram-contact:focus-visible{border-color:#ff5ca8;background:rgba(188,108,255,.14);color:#fff!important;text-decoration:none!important}
+.footer-support-link{padding:.35rem .6rem}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(188,108,255,.16);color:#a9a1b9;font-size:.78rem}
+.footer-bottom span{color:inherit}
+.footer-back-top{display:inline-flex;align-items:center;gap:.45rem;flex:none;color:#d9b8ff!important;text-decoration:none!important}
+.footer-back-top span{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(188,108,255,.35);border-radius:50%;color:#00f0ff}
+.footer-back-top:hover{color:#ff86bd!important}
+body.light-mode .footer-shell{border-color:#e5d8f2;background:radial-gradient(circle at 100% 0,rgba(188,108,255,.1),transparent 34%),linear-gradient(135deg,#fff,#faf6ff);box-shadow:0 12px 32px rgba(32,22,57,.08)}
+body.light-mode .footer-brand{color:#201639!important}
+body.light-mode .footer-brand small,body.light-mode .footer-vision{color:#706784!important}
+body.light-mode .footer-vision{border-color:#e5d8f2}
+body.light-mode .footer-vision-mark{color:#49376c}
+body.light-mode .footer-links-heading{color:#201639}
+body.light-mode .footer-links a,body.light-mode .footer-support-link{color:#504663!important}
+body.light-mode .footer-links a:hover,body.light-mode .footer-support-link:hover{color:#84245e!important}
+body.light-mode .footer-bottom{border-color:#e5d8f2;color:#706784}
+body.light-mode .footer-back-top{color:#84245e!important}
+@media(max-width:575.98px){.footer-shell{border-radius:17px}.footer-bottom{align-items:flex-start;flex-direction:column}.footer-contact-row{gap:.45rem}}
