@@ -1,36 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
   <title id="title">درع دَرْع الرقمي</title>
-  <desc id="desc">درع متدرج بالوردي والبنفسجي والسماوي يتوسطه قفل وردي مضيء.</desc>
+  <desc id="desc">درع وردي وبنفسجي وسماوي يتوسطه قفل فاتح اللون.</desc>
   <defs>
-    <linearGradient id="shieldFill" x1=".12" y1=".05" x2=".9" y2=".95">
+    <linearGradient id="shieldGradient" x1=".05" y1=".08" x2=".9" y2=".95">
       <stop offset="0" stop-color="#ff5ca8"/>
-      <stop offset=".52" stop-color="#bc6cff"/>
-      <stop offset="1" stop-color="#00c8f0"/>
+      <stop offset=".5" stop-color="#c55bea"/>
+      <stop offset="1" stop-color="#28bde9"/>
     </linearGradient>
-    <linearGradient id="shieldSide" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#ffb6dc" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#00f0ff" stop-opacity=".42"/>
+    <linearGradient id="rightFacet" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#a677ef" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#21c6e9" stop-opacity=".84"/>
     </linearGradient>
-    <linearGradient id="lockFill" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#ff65b5"/>
-      <stop offset="1" stop-color="#ff3e9d"/>
+    <linearGradient id="lockGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff8ff"/>
+      <stop offset="1" stop-color="#ffd9ed"/>
     </linearGradient>
-    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
   </defs>
-  <circle cx="200" cy="194" r="142" fill="none" stroke="#bc6cff" stroke-width="2" stroke-dasharray="3 11" opacity=".7"/>
-  <circle cx="200" cy="194" r="112" fill="none" stroke="#00f0ff" stroke-width="2" opacity=".85"/>
-  <path d="M200 48 310 88v96c0 78-43 126-110 163-67-37-110-85-110-163V88z" fill="url(#shieldFill)" stroke="#e4caff" stroke-width="3" filter="url(#neonGlow)"/>
-  <path d="M200 48 310 88v96c0 78-43 126-110 163z" fill="url(#shieldSide)"/>
-  <path d="m112 105 88-31 88 31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".4"/>
-  <path d="M170 202v-32a30 30 0 0 1 60 0v32" fill="none" stroke="#00f0ff" stroke-width="10" stroke-linecap="round" filter="url(#neonGlow)"/>
-  <path d="M170 202v-32a30 30 0 0 1 60 0v32" fill="none" stroke="#e9ffff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-  <rect x="140" y="192" width="120" height="104" rx="19" fill="url(#lockFill)" stroke="#ffe5f3" stroke-width="3" filter="url(#neonGlow)"/>
-  <circle cx="200" cy="235" r="10" fill="#17102f"/>
-  <path d="M200 245v19" stroke="#17102f" stroke-width="9" stroke-linecap="round"/>
-  <path d="M157 282h86" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-  <circle cx="82" cy="240" r="3" fill="#00f0ff"/>
-  <circle cx="318" cy="260" r="3" fill="#00f0ff"/>
+  <path d="M200 8 391 80v127c0 100-68 162-191 191C77 369 9 307 9 207V80z" fill="#f8edff" opacity=".75"/>
+  <path d="M200 22 378 86v121c0 92-62 150-178 182C84 357 22 299 22 207V86z" fill="url(#shieldGradient)" stroke="#fff4ff" stroke-width="7"/>
+  <path d="M200 22 378 86v121c0 92-62 150-178 182z" fill="url(#rightFacet)"/>
+  <path d="M200 22 378 86v121c0 92-62 150-178 182C84 357 22 299 22 207V86z" fill="none" stroke="#f8eaff" stroke-width="6"/>
+  <path d="m84 96 116-42 116 42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".36"/>
+  <path d="M135 206v-48a65 65 0 0 1 130 0v48" fill="none" stroke="#fff7ff" stroke-width="29" stroke-linecap="round"/>
+  <path d="M149 206v-48a51 51 0 0 1 102 0v48" fill="none" stroke="#d89af2" stroke-width="3" opacity=".55"/>
+  <rect x="111" y="198" width="178" height="151" rx="34" fill="url(#lockGradient)"/>
+  <circle cx="200" cy="258" r="17" fill="#321642"/>
+  <path d="M200 271v37" stroke="#321642" stroke-width="17" stroke-linecap="round"/>
 </svg>
